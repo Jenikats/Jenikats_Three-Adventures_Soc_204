@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC 204 · Chapter 4 — Three Adventures (Questions Edition)</title>
+<style>
+  :root{
+    --bg:#FFFFFF; --bg2:#F7F5EF; --bg3:#F1EEE5;
+    --ink:#1F2D1F; --ink2:#6B6B6B;
+    --forest:#2C5F2D; --plum:#7A4F9E;
+    --red:#A32D2D; --green:#3B6D11; --blue:#1368CE; --gold:#854F0B; --sand:#D89E00;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+    --border:rgba(44,95,45,0.18); --border2:rgba(44,95,45,0.32);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--sans);background:linear-gradient(135deg,#F5F1E6 0%,#EEEAE0 100%);min-height:100vh;padding:24px 16px;color:var(--ink);}
+  .container{max-width:1000px;margin:0 auto;}
+  .head{text-align:center;margin-bottom:18px;}
+  .head h1{font-family:var(--serif);font-size:32px;font-weight:500;color:var(--forest);margin:0;}
+  .head p{font-size:13px;color:var(--ink2);font-style:italic;margin:6px 0 0;}
+  .panel{background:var(--bg);border:0.5px solid var(--border);border-radius:12px;padding:22px;box-shadow:0 2px 16px rgba(44,95,45,0.06);}
+  .hidden{display:none !important;}
+  .backbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:0.5px solid var(--border);}
+  .backbtn{background:transparent;border:0.5px solid var(--border2);border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink);}
+  .backbtn:hover{background:var(--bg2);}
+  .advtitle{font-family:var(--serif);font-size:24px;color:var(--forest);margin:0;}
+  .advsub{font-size:12px;color:var(--ink2);font-style:italic;}
+
+  /* Landing */
+  .advcards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .advcard{padding:18px;background:var(--bg);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.2s;text-align:left;font-family:inherit;color:var(--ink);}
+  .advcard:hover{border-color:var(--forest);background:var(--bg2);transform:translateY(-2px);box-shadow:0 4px 12px rgba(44,95,45,0.1);}
+  .advcard .icon{font-size:36px;display:block;margin-bottom:8px;}
+  .advcard h3{font-family:var(--serif);font-size:19px;color:var(--forest);margin:0 0 6px;font-weight:500;}
+  .advcard p{font-size:12px;line-height:1.5;color:var(--ink);margin:0;}
+  .advcard .covered{font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink2);margin-top:8px;border-top:0.5px dashed var(--border);padding-top:6px;}
+  @media (max-width:780px){.advcards{grid-template-columns:1fr;}}
+
+  /* ===== Adventure 1 ===== */
+  .a1-step{margin-top:10px;}
+  .a1-profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .a1-profile{padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.2s;text-align:left;font-family:inherit;color:var(--ink);}
+  .a1-profile:hover{border-color:var(--forest);background:#EFEBE0;}
+  .a1-profile h4{font-family:var(--serif);font-size:18px;color:var(--forest);margin:0 0 6px;font-weight:500;}
+  .a1-profile .meta{font-size:11px;color:var(--ink2);margin-bottom:6px;font-style:italic;}
+  .a1-profile p{font-size:12px;line-height:1.5;margin:0;color:var(--ink);}
+  .a1-profile .needs{font-size:11px;color:var(--gold);margin-top:6px;background:#FAEEDA;padding:5px 8px;border-radius:5px;}
+  .a1-banner{background:#F3EAF7;border-left:3px solid var(--plum);border-radius:6px;padding:10px 14px;font-size:13px;line-height:1.55;margin-bottom:14px;}
+  .a1-banner strong{color:var(--plum);}
+  .a1-housing{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .a1-house{padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.15s;text-align:left;font-family:inherit;color:var(--ink);}
+  .a1-house:hover{border-color:var(--forest);background:var(--bg2);}
+  .a1-house h4{font-family:var(--serif);font-size:16px;color:var(--forest);margin:0 0 5px;font-weight:500;}
+  .a1-house .tag{font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink2);background:var(--bg2);padding:2px 7px;border-radius:100px;margin-right:4px;}
+  .a1-house .price{font-size:11px;color:var(--ink2);margin:5px 0;}
+  .a1-house .price strong{color:var(--ink);}
+  .a1-house .desc{font-size:12px;line-height:1.5;color:var(--ink);margin:0;}
+  .a1-result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;}
+  .a1-result .col{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:14px;}
+  .a1-result h4{font-family:var(--serif);font-size:17px;color:var(--forest);margin:0 0 8px;font-weight:500;}
+  .a1-stat{display:grid;grid-template-columns:1fr auto;gap:6px;padding:5px 0;border-bottom:0.5px dashed rgba(0,0,0,0.1);font-size:13px;}
+  .a1-stat:last-child{border-bottom:none;}
+  .a1-stat .v{font-weight:600;}
+  .a1-stat .v.bad{color:var(--red);}
+  .a1-stat .v.good{color:var(--green);}
+  .a1-stat .v.mid{color:var(--gold);}
+  .a1-concept{background:#E6F1FB;border-left:3px solid var(--blue);border-radius:6px;padding:8px 12px;margin:7px 0;font-size:12px;line-height:1.5;}
+  .a1-concept strong{color:var(--blue);}
+  .a1-tenyear{background:#FAEEDA;border-left:3px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:13px;line-height:1.6;margin-top:12px;}
+  .a1-tenyear strong{color:#5C3705;}
+
+  /* ===== Adventure 2 ===== */
+  .a2-meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+  .meter{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;text-align:center;}
+  .meter .ml{font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink2);}
+  .meter .mv{font-family:var(--serif);font-size:22px;color:var(--forest);margin:2px 0;font-weight:500;}
+  .meter .mbar{height:5px;background:#E5DFCC;border-radius:100px;overflow:hidden;}
+  .meter .mfill{height:100%;background:var(--forest);transition:width 0.5s;}
+  .meter.bad .mfill{background:var(--red);}
+  .meter.mid .mfill{background:var(--sand);}
+  .a2-decision{margin-bottom:16px;}
+  .a2-decision .num{display:inline-block;width:26px;height:26px;background:var(--forest);color:#fff;border-radius:50%;text-align:center;line-height:26px;font-weight:700;font-size:14px;margin-right:8px;}
+  .a2-decision h4{display:inline;font-family:var(--serif);font-size:18px;color:var(--ink);margin:0;font-weight:500;}
+  .a2-decision .sub{font-size:11px;color:var(--ink2);font-style:italic;margin:4px 0 8px 34px;}
+  .a2-decision .scen{margin-left:34px;font-size:13px;line-height:1.55;background:#FAEEDA;border-left:3px solid var(--gold);border-radius:6px;padding:9px 13px;margin-bottom:8px;}
+  .a2-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-left:34px;}
+  .a2-opt{padding:10px 11px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;cursor:pointer;transition:all 0.15s;text-align:left;font-family:inherit;color:var(--ink);font-size:12px;line-height:1.45;}
+  .a2-opt:hover{background:var(--bg2);border-color:var(--forest);}
+  .a2-opt.picked{background:#EAF3DE;border-color:var(--green);border-width:2px;}
+  .a2-opt .otag{font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink2);margin-bottom:3px;display:block;}
+  .a2-fb{margin-left:34px;margin-top:6px;font-size:12px;color:var(--ink);background:#E6F1FB;border-left:3px solid var(--blue);border-radius:5px;padding:7px 11px;font-style:italic;line-height:1.5;display:none;}
+  .a2-fb.show{display:block;}
+  .a2-end{margin-top:14px;padding:18px;background:var(--bg2);border-radius:10px;text-align:center;display:none;}
+  .a2-end.show{display:block;}
+  .a2-end h3{font-family:var(--serif);font-size:23px;color:var(--forest);margin:0 0 6px;font-weight:500;}
+  .badge{display:inline-block;padding:4px 11px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin:5px 4px;}
+  .b-beloved{background:#EAF3DE;color:#3B6D11;border:0.5px solid #3B6D11;}
+  .b-emb{background:#FAEEDA;color:#854F0B;border:0.5px solid #854F0B;}
+  .b-single{background:#FCEBEB;color:#A32D2D;border:0.5px solid #A32D2D;}
+  .b-vis{background:#E6F1FB;color:#0C447C;border:0.5px solid #0C447C;}
+  @media (max-width:760px){.a2-opts{grid-template-columns:1fr;}.a2-meters{grid-template-columns:1fr 1fr;}}
+
+  /* ===== Adventure 3 ===== */
+  .a3-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;}
+  .a3-grid-wrap{display:flex;flex-direction:column;align-items:center;}
+  .a3-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px;width:100%;max-width:420px;}
+  .a3-cell{aspect-ratio:1/1;background:var(--bg);border:1px solid var(--border2);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:32px;transition:all 0.2s;}
+  .a3-cell:hover{background:var(--bg2);border-color:var(--forest);}
+  .a3-cell .label{font-size:9px;color:var(--ink2);text-transform:uppercase;letter-spacing:0.03em;margin-top:2px;text-align:center;line-height:1.1;}
+  .a3-palette{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px;}
+  .a3-palette-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .a3-tool{padding:8px 6px;background:var(--bg);border:1px solid var(--border);border-radius:6px;cursor:pointer;text-align:center;font-family:inherit;font-size:11px;color:var(--ink);transition:all 0.15s;}
+  .a3-tool:hover{background:var(--bg2);}
+  .a3-tool.active{background:var(--forest);color:#fff;border-color:var(--forest);}
+  .a3-tool .emo{font-size:22px;display:block;margin-bottom:2px;}
+  .a3-scores h4{font-family:var(--serif);font-size:16px;color:var(--forest);margin:0 0 8px;font-weight:500;}
+  .a3-score{margin-bottom:9px;}
+  .a3-score .row1{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;}
+  .a3-score .row1 .n{font-weight:600;}
+  .a3-score .bar{height:7px;background:#E5DFCC;border-radius:100px;overflow:hidden;}
+  .a3-score .fill{height:100%;background:var(--forest);transition:width 0.4s;}
+  .a3-score.bad .fill{background:var(--red);}
+  .a3-score.mid .fill{background:var(--sand);}
+  .a3-tip{font-size:11px;color:var(--ink2);margin-top:3px;font-style:italic;}
+  .a3-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+  .a3-actions button{padding:7px 12px;background:transparent;border:0.5px solid var(--border2);border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink);}
+  .a3-actions button:hover{background:var(--bg2);}
+  .a3-verdict{margin-top:10px;padding:10px 13px;font-size:12px;line-height:1.55;background:#E6F1FB;border-left:3px solid var(--blue);border-radius:6px;}
+  @media (max-width:780px){.a3-layout{grid-template-columns:1fr;}}
+
+  .bigbtn{padding:11px 22px;background:var(--forest);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .ghost{padding:8px 16px;background:transparent;color:var(--ink);border:0.5px solid var(--border2);border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .ghost:hover{background:var(--bg2);}
+  .footer{text-align:center;font-size:11px;color:var(--ink2);margin-top:18px;font-style:italic;}
+
+  /* ===== Question block styles (new) ===== */
+  .qblock{margin-top:22px;padding-top:18px;border-top:1px dashed var(--border2);}
+  .qblock-title{font-family:var(--serif);font-size:20px;color:var(--forest);margin:0 0 4px;font-weight:500;}
+  .qblock-sub{font-size:12px;color:var(--ink2);font-style:italic;margin-bottom:14px;}
+  .qcat{border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+  .qcat.discuss{background:#F3EAF7;border-left:4px solid var(--plum);}
+  .qcat.reflect{background:#E6F1FB;border-left:4px solid var(--blue);}
+  .qcat.systems{background:#EAF3DE;border-left:4px solid var(--green);}
+  .qcat h5{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;}
+  .qcat.discuss h5{color:var(--plum);}
+  .qcat.reflect h5{color:var(--blue);}
+  .qcat.systems h5{color:var(--green);}
+  .qcat .qmode{font-size:11px;color:var(--ink2);font-style:italic;margin-bottom:8px;}
+  .qcat ol{margin:0;padding-left:1.3rem;font-size:13px;line-height:1.65;}
+  .qcat li{margin-bottom:8px;}
+  .qcat li strong{color:var(--forest);}
+  .qcat .iceberg{display:inline-block;font-size:10px;padding:2px 7px;border-radius:100px;background:var(--bg);color:var(--ink2);margin-left:4px;text-transform:uppercase;letter-spacing:0.04em;font-weight:700;}
+  .qrefl{width:100%;min-height:60px;font-size:13px;padding:7px 10px;border:0.5px solid var(--border);border-radius:6px;background:var(--bg);color:var(--ink);font-family:inherit;resize:vertical;margin:6px 0 0;}
+  details.qpack{border:0.5px solid var(--border);border-radius:10px;padding:0;margin-bottom:14px;background:var(--bg2);}
+  details.qpack > summary{cursor:pointer;padding:12px 16px;font-family:var(--serif);font-size:17px;color:var(--forest);list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  details.qpack > summary::-webkit-details-marker{display:none;}
+  details.qpack > summary::after{content:'▾';color:var(--ink2);font-size:14px;transition:transform 0.2s;}
+  details.qpack[open] > summary::after{transform:rotate(180deg);}
+  details.qpack > .qbody{padding:0 16px 14px;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="head">
+<h1>Chapter 4 — Three Adventures</h1>
+<p>SOC 204 · Today's Cities &amp; Suburbs · Each adventure ends with Discussion · Reflection · Systems-Thinking questions</p>
+</div>
+
+<!-- ===== Landing ===== -->
+<div id="landing" class="panel">
+<p style="font-size:14px;line-height:1.6;margin:0 0 14px;">Pick one of three ways to apply what we learned today. Each one covers all six chapter sections — but from a different angle. Each adventure now ends with three sets of follow-up questions: <strong>Discussion</strong> (for breakouts), <strong>Reflection</strong> (one-minute paper), and <strong>Systems-Thinking</strong> (Iceberg · BOTG · R/B loops · Connection Circles).</p>
+<div class="advcards">
+  <button class="advcard" onclick="showAdv(1)">
+    <span class="icon">🏘️</span>
+    <h3>Where Would You Live?</h3>
+    <p>Step into someone else's shoes — a single mom, a retiree, a fresh college grad — and choose where to live in North Jersey. See the systems consequences of your housing pick play out over ten years.</p>
+    <div class="covered">Covers · sprawl · outer cities · gated · CIDs · smart growth · exurbs</div>
+  </button>
+  <button class="advcard" onclick="showAdv(2)">
+    <span class="icon">🏛️</span>
+    <h3>Mayor of Newark</h3>
+    <p>Five decisions across your term. Real Newark choices: light rail vs. highway, gated community on Bergen Street, downtown revitalization. Approval rating tracks your every move.</p>
+    <div class="covered">Covers · sprawl · smart growth · outer cities · gated · CIDs</div>
+  </button>
+  <button class="advcard" onclick="showAdv(3)">
+    <span class="icon">🏗️</span>
+    <h3>Design Your Block</h3>
+    <p>You have one 4×4 city block. Pick from 8 building types and watch walkability, sprawl, diversity, and tax base move in real time. Can you out-design the chapter's ideal?</p>
+    <div class="covered">Covers · sprawl · smart growth · outer cities · gated · CIDs</div>
+  </button>
+</div>
+</div>
+
+<!-- ===== Adventure 1 ===== -->
+<div id="adv1" class="panel hidden">
+  <div class="backbar">
+    <div><h2 class="advtitle">Where Would You Live?</h2><div class="advsub">Adventure 1 · pick a profile → pick a home → see the systems story → answer the questions</div></div>
+    <button class="backbtn" onclick="goLanding()">← Back to menu</button>
+  </div>
+
+  <div id="a1-step1" class="a1-step">
+    <p style="font-size:13px;color:var(--ink2);margin:0 0 12px;font-style:italic;">Step 1 of 3 · Pick a person whose housing search you'll guide.</p>
+    <div class="a1-profiles">
+      <button class="a1-profile" onclick="a1PickProfile(0)">
+        <h4>Aaliyah · 22</h4>
+        <div class="meta">ECC graduate · Rutgers-Newark BSW · $42k internship</div>
+        <p>Just finished her associate's. Headed to Rutgers-Newark for social work. Has $28k in student loans. No car yet. Wants city life — but Mom keeps texting articles about Newark crime stats.</p>
+        <div class="needs">Needs: low monthly cost · transit · walkable</div>
+      </button>
+      <button class="a1-profile" onclick="a1PickProfile(1)">
+        <h4>The Patel Family</h4>
+        <div class="meta">Maya &amp; Raj, mid-30s · 2 kids (8 &amp; 5) · $95k combined</div>
+        <p>Raj works in Jersey City; Maya teaches at an Essex County school. They're renting in East Orange but want to buy. Top concern: schools. Second concern: Raj's brutal PATH commute.</p>
+        <div class="needs">Needs: 3+ BR · good schools · &lt;45 min commute for both</div>
+      </button>
+      <button class="a1-profile" onclick="a1PickProfile(2)">
+        <h4>Mr. Williams · 67</h4>
+        <div class="meta">Retired Newark Public Schools teacher · $38k pension + SS</div>
+        <p>Sold the family home after his wife passed. Knees aren't what they were. Wants somewhere he can walk to coffee, see his grandkids in Maplewood, and not shovel a driveway again. Open to gated.</p>
+        <div class="needs">Needs: low maintenance · safe · &lt;30 min to family · &lt;$2,400/mo</div>
+      </button>
+      <button class="a1-profile" onclick="a1PickProfile(3)">
+        <h4>Tiana · 31</h4>
+        <div class="meta">Single mom · kids 4 &amp; 9 · AuDHD · doesn't drive · $55k</div>
+        <p>Works at UMDNJ. Her 9-year-old is in a special-ed program in Newark she doesn't want to lose. Needs transit (does not drive). Childcare must be within 15 minutes. Sleep matters — she can't add an hour to her commute.</p>
+        <div class="needs">Needs: transit · school continuity · childcare nearby</div>
+      </button>
+    </div>
+  </div>
+
+  <div id="a1-step2" class="a1-step hidden">
+    <p style="font-size:13px;color:var(--ink2);margin:0 0 8px;font-style:italic;">Step 2 of 3 · Pick a home for <span id="a1-pname"></span>. Six real North-Jersey options.</p>
+    <div class="a1-banner" id="a1-needs"></div>
+    <div class="a1-housing" id="a1-houses"></div>
+    <p style="margin-top:14px;"><button class="ghost" onclick="a1Back1()">← Pick a different person</button></p>
+  </div>
+
+  <div id="a1-step3" class="a1-step hidden">
+    <p style="font-size:13px;color:var(--ink2);margin:0 0 8px;font-style:italic;">Step 3 of 3 · What life actually looks like for <span id="a1-pname2"></span>.</p>
+    <div class="a1-result">
+      <div class="col">
+        <h4>Monthly snapshot</h4>
+        <div id="a1-stats"></div>
+      </div>
+      <div class="col">
+        <h4>Chapter 4 in your life</h4>
+        <div id="a1-concepts"></div>
+      </div>
+    </div>
+    <div class="a1-tenyear" id="a1-ten"></div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="ghost" onclick="a1Back2()">← Try another home for them</button>
+      <button class="ghost" onclick="a1Restart()">↺ Restart with a new person</button>
+      <button class="ghost" onclick="goLanding()">⌂ Back to menu</button>
+    </div>
+  </div>
+
+  <!-- ===== Adventure 1 Questions ===== -->
+  <div class="qblock">
+    <h3 class="qblock-title">Discussion · Reflection · Systems Thinking</h3>
+    <p class="qblock-sub">Use these after you've completed the adventure. Click each section to expand.</p>
+
+    <details class="qpack" open>
+      <summary>Discussion Questions <span style="font-size:11px;color:var(--plum);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· Breakout</span></summary>
+      <div class="qbody">
+        <div class="qcat discuss">
+          <h5>For your breakout group (Teams · 8–10 min)</h5>
+          <p class="qmode">Take turns. One person shares; the others probe.</p>
+          <ol>
+            <li>Compare your housing choice with someone else's for the <strong>same character</strong>. What trade-offs did each of you prioritize, and why? Where did your values diverge?</li>
+            <li>The textbook names four patterns that dominate today's North America: <strong>sprawl, outer cities, gated communities, CIDs</strong>. Which one do most people in YOUR North Jersey neighborhood live in? What does that say about what your community values?</li>
+            <li>If your character had been a different race or class, would your housing recommendation have changed? The chapter argues outer cities are "essentially a function of social class, not race" (p. 113) — do you buy that?</li>
+            <li>Which character did NO ONE in your group pick a gated community for? Why not? What does that tell you about who gated communities are designed for?</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="qpack">
+      <summary>Reflection Questions <span style="font-size:11px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· One-minute paper</span></summary>
+      <div class="qbody">
+        <div class="qcat reflect">
+          <h5>Type your answer in the box — submit on Teams when done</h5>
+          <p class="qmode">Personal. Honest. No wrong answers. ~3–4 sentences each.</p>
+          <ol>
+            <li>Which housing option made you most <strong>uncomfortable</strong> to recommend? Why?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>What did your character GIVE UP that you wouldn't be willing to give up in your own life?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>If you had to live in the housing type you chose, what would a typical Tuesday actually look like — morning, afternoon, evening?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>Where do you actually live right now — and which of the chapter's four patterns is it closest to? How do you feel about that?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="qpack">
+      <summary>Systems-Thinking Questions <span style="font-size:11px;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· Iceberg · BOTG · Loops · Connection Circle</span></summary>
+      <div class="qbody">
+        <div class="qcat systems">
+          <h5>Apply each ST tool we've learned to your character's housing choice</h5>
+          <p class="qmode">You can sketch on paper or on the Teams whiteboard. Bring your sketches Thursday.</p>
+          <ol>
+            <li><strong>Connection Circle</strong> <span class="iceberg">Ch. 4 tool</span><br>
+              List 6 variables that change for your character because of their housing choice (e.g., commute time, monthly rent, walkability, social ties, childcare, sleep). Place them around a circle. Draw arrows for cause-and-effect. Identify ONE reinforcing (R) loop and ONE balancing (B) loop in your diagram.</li>
+            <li><strong>Iceberg Model</strong> <span class="iceberg">Ch. 1 tool</span><br>
+              At the <em>Event</em> layer: your character is "moving in" to a place. What <em>Patterns</em> shaped that choice (commuting patterns, racial/class patterns)? What <em>Structures</em> (laws, subsidies, transit) made that pattern possible? What <em>Mental Models</em> (what counts as a "good neighborhood") drove the whole thing?</li>
+            <li><strong>Behavior Over Time Graph (BOTG)</strong> <span class="iceberg">Ch. 2 tool</span><br>
+              Sketch a BOTG of your character's QUALITY OF LIFE across the 10-year window the result screen described. Where does it peak? Where does it dip? Why?</li>
+            <li><strong>Reinforcing &amp; Balancing Loops</strong> <span class="iceberg">Ch. 3 tool</span><br>
+              The chapter calls sprawl a snowball (R loop). Which character's choice puts them MOST inside that snowball, and which one MOST escapes it? Write the loop in 3–4 short steps.</li>
+            <li><strong>Systems pivot question</strong><br>
+              If you could change ONE structure (a law, a subsidy, a zoning rule), which one — and which character would benefit most? Defend your pick in two sentences.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ===== Adventure 2 ===== -->
+<div id="adv2" class="panel hidden">
+  <div class="backbar">
+    <div><h2 class="advtitle">Mayor of Newark</h2><div class="advsub">Adventure 2 · five decisions, four meters · then the questions</div></div>
+    <button class="backbtn" onclick="goLanding()">← Back to menu</button>
+  </div>
+  <div class="a2-meters">
+    <div class="meter" id="m-app"><div class="ml">Approval rating</div><div class="mv">52</div><div class="mbar"><div class="mfill" style="width:52%"></div></div></div>
+    <div class="meter" id="m-spr"><div class="ml">Sprawl pressure</div><div class="mv">35</div><div class="mbar"><div class="mfill" style="width:35%"></div></div></div>
+    <div class="meter" id="m-dwn"><div class="ml">Downtown vitality</div><div class="mv">55</div><div class="mbar"><div class="mfill" style="width:55%"></div></div></div>
+    <div class="meter" id="m-eq"><div class="ml">Equity / inclusion</div><div class="mv">60</div><div class="mbar"><div class="mfill" style="width:60%"></div></div></div>
+  </div>
+  <div id="a2-decisions"></div>
+  <div class="a2-end" id="a2-end"></div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="ghost" onclick="a2Restart()">↺ Restart your term</button>
+    <button class="ghost" onclick="goLanding()">⌂ Back to menu</button>
+  </div>
+
+  <!-- ===== Adventure 2 Questions ===== -->
+  <div class="qblock">
+    <h3 class="qblock-title">Discussion · Reflection · Systems Thinking</h3>
+    <p class="qblock-sub">Open these after you've made all five mayoral decisions.</p>
+
+    <details class="qpack" open>
+      <summary>Discussion Questions <span style="font-size:11px;color:var(--plum);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· Breakout</span></summary>
+      <div class="qbody">
+        <div class="qcat discuss">
+          <h5>For your breakout group (Teams · 10–12 min)</h5>
+          <p class="qmode">Compare verdicts. The single decision that flipped your paths is the most interesting one.</p>
+          <ol>
+            <li>What verdict did each person get (Visionary / Beloved / Embattled / Single-Term)? Find the <strong>one decision</strong> where your group split most — what made it hard?</li>
+            <li>Which of your five decisions are you most <strong>proud</strong> of? Which one would you change if you could go back?</li>
+            <li><strong>Equity vs. Tax Base</strong> — these often pulled against each other. Where would your group draw the line for an actual mayor of Newark? What's non-negotiable?</li>
+            <li>Look up one real recent decision by Newark's current mayor. Would your simulated mayor have made the same call? What did you learn from the comparison?</li>
+            <li>The chapter says CIDs are "the largest and most dramatic privatization of local government in North American history" (p. 122). Is privatization always bad? When might it actually help a struggling city?</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="qpack">
+      <summary>Reflection Questions <span style="font-size:11px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· One-minute paper</span></summary>
+      <div class="qbody">
+        <div class="qcat reflect">
+          <h5>Type your answer in the box — submit on Teams when done</h5>
+          <p class="qmode">Personal. Honest. ~3–4 sentences each.</p>
+          <ol>
+            <li>Which decision was hardest? Why?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>Were you more swayed by the <strong>approval rating</strong> meter or by the <strong>equity</strong> meter? What does that say about how you would actually govern?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>Did you make any choice you would NOT have made personally — but felt the city "needed"? Which one and why?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>If you became mayor of YOUR town tomorrow, what's the FIRST sprawl-vs-smart-growth decision you'd face? What would you do?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="qpack">
+      <summary>Systems-Thinking Questions <span style="font-size:11px;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· Iceberg · BOTG · Loops · Connection Circle</span></summary>
+      <div class="qbody">
+        <div class="qcat systems">
+          <h5>Apply each ST tool to your term as mayor</h5>
+          <p class="qmode">Bring sketches Thursday. Two sentences each unless asked for more.</p>
+          <ol>
+            <li><strong>Connection Circle</strong> <span class="iceberg">Ch. 4 tool</span><br>
+              Pick TWO of your decisions and draw the connection between them. Did Decision 1 make Decision 2 easier or harder? Add a "+" or "−" sign on the arrow. Now extend to a third — is there a loop forming?</li>
+            <li><strong>R / B Loops</strong> <span class="iceberg">Ch. 3 tool</span><br>
+              Identify ONE reinforcing loop you set in motion as mayor (e.g., downtown revitalization or sprawl snowball). Write it as 3–4 steps. Then: what would you have to do to STOP a vicious R loop you started?</li>
+            <li><strong>Behavior Over Time Graph (BOTG)</strong> <span class="iceberg">Ch. 2 tool</span><br>
+              Sketch a BOTG of your APPROVAL RATING across all five decisions. Compare it to a BOTG of your EQUITY meter. Where do they move together? Where do they cross?</li>
+            <li><strong>Iceberg Model</strong> <span class="iceberg">Ch. 1 tool</span><br>
+              Your sprawl-pressure meter went up or down. At the <em>Pattern</em> level — what behaviors did your residents start showing? At the <em>Structures</em> level — which tax / zoning / transit laws drove those patterns? At the <em>Mental Models</em> level — what does Newark "believe about itself" after your term?</li>
+            <li><strong>Leverage point</strong><br>
+              Donella Meadows said the highest-leverage place to intervene in a system is its mental models. Identify ONE mental model Newark residents would have to shift for your favorite decision to actually work long-term.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ===== Adventure 3 ===== -->
+<div id="adv3" class="panel hidden">
+  <div class="backbar">
+    <div><h2 class="advtitle">Design Your Block</h2><div class="advsub">Adventure 3 · click a building type, then click cells to place · watch the scores · then the questions</div></div>
+    <button class="backbtn" onclick="goLanding()">← Back to menu</button>
+  </div>
+  <div class="a3-layout">
+    <div class="a3-grid-wrap">
+      <div class="a3-grid" id="a3-grid"></div>
+      <div class="a3-palette">
+        <p style="font-size:11px;color:var(--ink2);margin:8px 0 0;font-style:italic;">Click a building type, then click any cell on the grid to place it. Click a cell again to overwrite.</p>
+        <div class="a3-palette-row" id="a3-tools-row1"></div>
+        <div class="a3-palette-row" id="a3-tools-row2"></div>
+      </div>
+      <div class="a3-actions">
+        <button onclick="a3Clear()">↺ Clear block</button>
+        <button onclick="a3Random()">🎲 Surprise me</button>
+        <button onclick="a3Ideal()">★ Show textbook ideal</button>
+      </div>
+    </div>
+    <div class="a3-scores">
+      <h4>Live scores</h4>
+      <div class="a3-score" id="s-walk"><div class="row1"><span>Walkability</span><span class="n">0</span></div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="a3-tip">Mid-rise + mixed-use + transit + parks → high walkability.</div></div>
+      <div class="a3-score" id="s-spr"><div class="row1"><span>Sprawl index</span><span class="n">0</span></div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="a3-tip">Single-family + gated CID + mall on a small block = sprawl pattern.</div></div>
+      <div class="a3-score" id="s-div"><div class="row1"><span>Land-use diversity</span><span class="n">0</span></div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="a3-tip">More distinct building types → more diverse, healthier block.</div></div>
+      <div class="a3-score" id="s-tax"><div class="row1"><span>Tax base</span><span class="n">0</span></div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="a3-tip">Mid-rise &amp; mixed-use generate the most revenue per acre.</div></div>
+      <div class="a3-score" id="s-inc"><div class="row1"><span>Inclusion (affordability mix)</span><span class="n">0</span></div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="a3-tip">Gated &amp; single-family lower it; mid-rise + mixed-use raise it.</div></div>
+      <div class="a3-verdict" id="a3-verdict">Place buildings on the grid — your scores will appear here.</div>
+    </div>
+  </div>
+
+  <!-- ===== Adventure 3 Questions ===== -->
+  <div class="qblock">
+    <h3 class="qblock-title">Discussion · Reflection · Systems Thinking</h3>
+    <p class="qblock-sub">Open these after you've designed your block.</p>
+
+    <details class="qpack" open>
+      <summary>Discussion Questions <span style="font-size:11px;color:var(--plum);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· Breakout</span></summary>
+      <div class="qbody">
+        <div class="qcat discuss">
+          <h5>For your breakout group (Teams · 8–10 min)</h5>
+          <p class="qmode">Screen-share your block. Compare layouts.</p>
+          <ol>
+            <li>Show your block to a partner WITHOUT explaining it. Ask them to describe what kind of neighborhood it looks like. Did they read your intentions correctly?</li>
+            <li>The "Textbook Ideal" button shows one good answer — but did anyone in your group find a <strong>different</strong> high-scoring layout? Compare. What makes both of them work?</li>
+            <li>Real-world question: if you had to design a SINGLE block in YOUR neighborhood — say a vacant lot on Broad Street or a teardown in West Orange — what would the community fight you on? Why?</li>
+            <li>Which building type produced the biggest jump in scores for your group? Which one produced the biggest drop? Was that surprising?</li>
+            <li>If a developer built your block tomorrow, who would move in first? Who couldn't afford to? What does your inclusion score say about that?</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="qpack">
+      <summary>Reflection Questions <span style="font-size:11px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· One-minute paper</span></summary>
+      <div class="qbody">
+        <div class="qcat reflect">
+          <h5>Type your answer in the box — submit on Teams when done</h5>
+          <p class="qmode">Personal. Honest. ~3–4 sentences each.</p>
+          <ol>
+            <li>Which building type did you avoid using? Why?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>Did your block end up looking more like Newark, Livingston, Hoboken, or somewhere you've never lived?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>If your inclusion score dropped, who got left out by your block? Be specific — who couldn't afford to live there?
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+            <li>What does your block say about YOUR mental model of "the good life"? (e.g., a block full of single-family homes assumes "the good life = privacy on a lot.")
+              <textarea class="qrefl" placeholder="Your reflection…"></textarea></li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="qpack">
+      <summary>Systems-Thinking Questions <span style="font-size:11px;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">· Iceberg · BOTG · Loops · Connection Circle</span></summary>
+      <div class="qbody">
+        <div class="qcat systems">
+          <h5>Apply each ST tool to YOUR block design</h5>
+          <p class="qmode">Sketch on paper or on the Teams whiteboard. Bring sketches Thursday.</p>
+          <ol>
+            <li><strong>Connection Circle</strong> <span class="iceberg">Ch. 4 tool</span><br>
+              Draw an arrow from each building type on your block to the score(s) it most affected (walkability, sprawl, diversity, tax, inclusion). Which BUILDING has the most arrows coming out of it? Which SCORE has the most arrows pointing into it?</li>
+            <li><strong>Behavior Over Time Graph (BOTG)</strong> <span class="iceberg">Ch. 2 tool</span><br>
+              Pick ONE of your scores (walkability, sprawl, inclusion). Sketch how it changed as you placed buildings one by one. Is the curve smooth? Jumpy? Does it saturate? What does the shape tell you about the system?</li>
+            <li><strong>Iceberg + Mental Models</strong> <span class="iceberg">Ch. 1 tool</span><br>
+              Your block is the <em>Event</em>. What <em>Pattern</em> of building did you end up with? What <em>Structures</em> (zoning code rules, parking minimums, school funding) make that pattern legal and common in real life? What <em>Mental Model</em> about "what a neighborhood should look like" did you encode without thinking?</li>
+            <li><strong>R / B Loops</strong> <span class="iceberg">Ch. 3 tool</span><br>
+              Imagine your block is real and built. Write out ONE reinforcing loop (positive or vicious) it would set in motion in the surrounding neighborhood. Then write ONE balancing loop that would push back on it.</li>
+            <li><strong>Leverage point</strong><br>
+              If you could change ONE rule that governs blocks like this in real life — a single zoning rule, a parking minimum, an affordability quota — which one and why? This is your "deep structure" intervention.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<p class="footer">SOC 204 Urban Sociology · Summer I 2026 · Essex County College · Three adventures, one Chapter (Macionis &amp; Parrillo 8th ed., Ch. 4). Each adventure now ends with three sets of questions — Discussion · Reflection · Systems Thinking — covering all four ST tools we've learned this term (Iceberg, BOTG, R/B Loops, Connection Circles).</p>
+
+</div>
+
+<script>
+// ========== Navigation ==========
+function showAdv(n){
+  document.getElementById('landing').classList.add('hidden');
+  document.getElementById('adv1').classList.add('hidden');
+  document.getElementById('adv2').classList.add('hidden');
+  document.getElementById('adv3').classList.add('hidden');
+  document.getElementById('adv'+n).classList.remove('hidden');
+  if(n===1) a1Restart();
+  if(n===2) a2Restart();
+  if(n===3) a3Init();
+  window.scrollTo(0,0);
+}
+function goLanding(){
+  document.getElementById('adv1').classList.add('hidden');
+  document.getElementById('adv2').classList.add('hidden');
+  document.getElementById('adv3').classList.add('hidden');
+  document.getElementById('landing').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+// ============= ADVENTURE 1 =============
+const A1_PROFILES = [
+  {name:'Aaliyah', short:'Aaliyah', needs:'Aaliyah needs low monthly cost, transit access (no car yet), and a walkable neighborhood. She is anxious about her mom\'s safety concerns but excited for independence.', weights:{cost:3,transit:3,walk:2,safety:1,commCnt:1}, target:[0,7]},
+  {name:'The Patel Family', short:'the Patels', needs:'The Patels need 3+ bedrooms, top schools, and commutes under 45 minutes for BOTH parents. Budget is real but not tight.', weights:{schools:3,space:2,commute:2,cost:1}, target:[2,3]},
+  {name:'Mr. Williams', short:'Mr. Williams', needs:'Mr. Williams wants low maintenance, perceived safety, walking access to coffee, and to be 30 minutes or less from his grandkids in Maplewood. Open to gated.', weights:{maint:3,safety:2,walk:2,family:2,cost:1}, target:[1,4]},
+  {name:'Tiana', short:'Tiana', needs:'Tiana cannot drive, needs to keep her 9-year-old in his Newark special-ed school, and needs childcare within 15 minutes. Sleep is a survival issue.', weights:{transit:3,schoolStable:3,childcare:2,cost:2}, target:[0,7]}
+];
+const A1_HOUSES = [
+  {name:'Newark downtown 1BR apt', where:'Near Penn Station / James Street commons', tag:'URBAN · SMART GROWTH', rent:'$1,650/mo · utils included', commute:'Walk to Penn Station · NJTransit to anywhere', walkability:88, safety:62, schools:55, maintain:90, space:30, cost:1650, transitMin:5, desc:'Mid-rise above retail. Walk to NJPAC, Whole Foods, the train. Coffee shop downstairs.', chapterConcept:'sprawl-reverse', concept:'Smart growth + downtown revitalization. Newark has been steadily reversing the decentralization loop since 2010 — your move adds to that revitalization curve.'},
+  {name:'West Orange Llewellyn Park gated estate', where:'1853 — the first planned gated community in the U.S.', tag:'GATED · PRESTIGE', rent:'$4,500+/mo rent · or $1.2M+ to buy', commute:'25 min drive to Newark · 45 min to NYC', walkability:18, safety:92, schools:80, maintain:95, space:95, cost:4500, transitMin:35, desc:'Private streets, 19th-century gatehouse, swans on the pond. Thomas Edison\'s estate is here. Beautiful and exclusive.', chapterConcept:'gated-prestige', concept:'Gated · Prestige Community (Blakely &amp; Snyder typology, p. 119). The 1853 founding makes this the textbook origin story for U.S. gated communities.'},
+  {name:'Livingston 4BR single-family (boomer outer city)', where:'In the Livingston outer-city shopping district', tag:'OUTER CITY · BOOMER', rent:'$3,600/mo rent · or $680k to buy', commute:'40 min drive to Newark · 55+ min to NYC', walkability:24, safety:78, schools:95, maintain:55, space:80, cost:3600, transitMin:60, desc:'Quiet cul-de-sac. Two-car garage required. Excellent schools. Livingston Mall and Town Center are 5 minutes by car.', chapterConcept:'outer-boomer', concept:'Outer city · Boomer subtype. Livingston grew at the intersection of major roads with a mall as its anchor — exactly Garreau\'s definition (Macionis &amp; Parrillo p. 110).'},
+  {name:'Hunterdon County exurb 4BR on 0.5 acre', where:'Beyond traditional suburbia · post-suburbia', tag:'EXURB · POST-SUBURBIA', rent:'$3,200/mo rent · or $590k to buy', commute:'75 min drive to Newark · 90+ min to NYC', walkability:8, safety:85, schools:88, maintain:40, space:98, cost:3200, transitMin:90, desc:'Lots of land. Quiet road. Beautiful trees. Nearest grocery: 12 minutes. Nearest train: 25 minutes. Two cars mandatory.', chapterConcept:'exurb', concept:'Exurb · post-suburbia. The Patels would be living the textbook chapter on exurbs (§4.3, p. 104). Beautiful, isolating, totally car-dependent.'},
+  {name:'Llewellyn-style 55+ gated retirement community', where:'Master-planned in the Watchung area', tag:'GATED · LIFESTYLE', rent:'$2,400/mo HOA-inclusive', commute:'30 min drive to Newark · 50 min to NYC', walkability:35, safety:90, schools:0, maintain:98, space:60, cost:2400, transitMin:45, desc:'Single-story homes around a clubhouse. Golf, tennis, pool. Bus to NYC twice daily. Lawn care included. No kids under 18.', chapterConcept:'gated-lifestyle', concept:'Gated · Lifestyle Community (Blakely &amp; Snyder typology, p. 119). The 1960s–70s retirement villages were the FIRST places average Americans could "wall themselves off from society."'},
+  {name:'Wayne outer-city apt complex (boomer-strip)', where:'On Route 23 / near Willowbrook Mall', tag:'OUTER CITY · STRIP BOOMER', rent:'$2,300/mo', commute:'50 min drive to Newark · 65 min to NYC', walkability:14, safety:75, schools:78, maintain:80, space:55, cost:2300, transitMin:75, desc:'400-unit complex with pool and gym. Surrounded by Route 23 strip-mall sprawl. Car absolutely required. Willowbrook Mall is the village square.', chapterConcept:'outer-strip', concept:'Outer city · Strip Boomer subtype. Route 23 is a textbook example of the strip boomer — narrow, extending along a major highway (Macionis &amp; Parrillo p. 111).'},
+  {name:'Hoboken mixed-use CID condo', where:'Walking distance to PATH and ferry', tag:'CID · SMART GROWTH', rent:'$3,200/mo · or $625k to buy', commute:'12 min PATH to WTC · 25 min to Newark', walkability:96, safety:85, schools:75, maintain:88, space:40, cost:3200, transitMin:20, desc:'Brownstone-conversion condo. Tree-lined street, restaurants on every corner. CID with HOA — they decide window decorations, exterior paint. $480/mo HOA on top of mortgage.', chapterConcept:'cid-smart', concept:'Common-Interest Development + smart growth. Walkable and transit-rich (textbook smart growth) AND under HOA governance (textbook CID, p. 122). The trade-off in one address.'},
+  {name:'East Orange 2BR rental', where:'Near East Orange NJTransit station', tag:'INNER SUBURB', rent:'$1,850/mo', commute:'18 min train to Newark · 35 min to NYC', walkability:64, safety:55, schools:60, maintain:75, space:50, cost:1850, transitMin:18, desc:'Older 1920s building, recently renovated kitchen. Walk to the station, walk to the grocery. Mix of working families and grad students.', chapterConcept:'innerSuburb', concept:'Inner suburb — the "walking city" pattern from Chapter 3 still alive here. Not gated, not outer-city, not exurb. The kind of mixed neighborhood the chapter says is increasingly rare.'}
+];
+let a1Profile=null, a1HouseIdx=null;
+function a1Restart(){a1Profile=null;a1HouseIdx=null;document.getElementById('a1-step1').classList.remove('hidden');document.getElementById('a1-step2').classList.add('hidden');document.getElementById('a1-step3').classList.add('hidden');}
+function a1Back1(){document.getElementById('a1-step1').classList.remove('hidden');document.getElementById('a1-step2').classList.add('hidden');document.getElementById('a1-step3').classList.add('hidden');}
+function a1Back2(){document.getElementById('a1-step2').classList.remove('hidden');document.getElementById('a1-step3').classList.add('hidden');}
+function a1PickProfile(i){
+  a1Profile=i; const p=A1_PROFILES[i];
+  document.getElementById('a1-pname').textContent=p.short;
+  document.getElementById('a1-needs').innerHTML='<strong>'+p.name+':</strong> '+p.needs;
+  const houses=document.getElementById('a1-houses'); houses.innerHTML='';
+  A1_HOUSES.forEach((h,hi)=>{
+    const b=document.createElement('button'); b.className='a1-house'; b.onclick=()=>a1PickHouse(hi);
+    b.innerHTML=`<h4>${h.name}</h4><div><span class="tag">${h.tag}</span></div><div class="price"><strong>${h.rent}</strong> · ${h.commute}</div><p class="desc">${h.desc}</p>`;
+    houses.appendChild(b);
+  });
+  document.getElementById('a1-step1').classList.add('hidden');
+  document.getElementById('a1-step2').classList.remove('hidden');
+}
+function a1PickHouse(hi){
+  a1HouseIdx=hi; const p=A1_PROFILES[a1Profile]; const h=A1_HOUSES[hi];
+  document.getElementById('a1-pname2').textContent=p.short;
+  const incomes=[42000,95000,40000,55000]; const monthlyIncome=incomes[a1Profile]/12;
+  const costPct=Math.round((h.cost/monthlyIncome)*100);
+  function rate(v,thresholds,inv){if(inv){if(v<=thresholds[0])return'good';if(v<=thresholds[1])return'mid';return'bad';}else{if(v>=thresholds[0])return'good';if(v>=thresholds[1])return'mid';return'bad';}}
+  document.getElementById('a1-stats').innerHTML=`
+    <div class="a1-stat"><span>Monthly housing cost</span><span class="v ${rate(costPct,[35,50],true)}">$${h.cost.toLocaleString()} (${costPct}% of income)</span></div>
+    <div class="a1-stat"><span>Commute (one way)</span><span class="v ${rate(h.transitMin,[20,40],true)}">${h.transitMin} min</span></div>
+    <div class="a1-stat"><span>Walkability</span><span class="v ${rate(h.walkability,[70,40])}">${h.walkability} / 100</span></div>
+    <div class="a1-stat"><span>Perceived safety</span><span class="v ${rate(h.safety,[80,60])}">${h.safety} / 100</span></div>
+    <div class="a1-stat"><span>Space &amp; bedrooms</span><span class="v ${rate(h.space,[70,45])}">${h.space} / 100</span></div>
+    <div class="a1-stat"><span>Maintenance burden (higher = less to do)</span><span class="v ${rate(h.maintain,[80,55])}">${h.maintain} / 100</span></div>
+    <div class="a1-stat"><span>Local schools</span><span class="v ${h.schools===0?'mid':rate(h.schools,[80,60])}">${h.schools===0?'N/A (55+)':h.schools+' / 100'}</span></div>`;
+  document.getElementById('a1-concepts').innerHTML=`
+    <div class="a1-concept"><strong>Chapter section:</strong> ${h.concept}</div>
+    <div class="a1-concept"><strong>Connection-circle move:</strong> ${a1ConnectionNote(h,p)}</div>
+    <div class="a1-concept"><strong>The trade-off:</strong> ${a1Tradeoff(h,p)}</div>`;
+  document.getElementById('a1-ten').innerHTML='<strong>Ten years later for '+p.short+':</strong><br>'+a1TenYearStory(p,h);
+  document.getElementById('a1-step2').classList.add('hidden');
+  document.getElementById('a1-step3').classList.remove('hidden');
+}
+function a1ConnectionNote(h,p){switch(h.chapterConcept){
+  case'sprawl-reverse':return p.short+' is adding to a BALANCING loop in Newark: more young people downtown → more retail demand → more downtown investment → more young people. The opposite of the 1960s decentralization spiral.';
+  case'gated-prestige':return 'A prestige gated community amplifies a REINFORCING loop in real-estate values: walls + prestige → higher values → more demand for walls + prestige. Beautiful, exclusive, exclusionary.';
+  case'outer-boomer':return 'Boomer outer cities thrive on a REINFORCING sprawl loop: highways → mall → housing → cars → more highways. '+p.short+' helps feed that snowball.';
+  case'exurb':return 'Exurban life pushes the snowball further out — more pavement, more wetland loss (NJ leads the U.S. in % urbanized land), more car-miles per household.';
+  case'gated-lifestyle':return 'Lifestyle gated communities sit at the intersection of comfort (R loop, more amenities → more residents) and isolation (lower civic engagement → weaker political voice).';
+  case'outer-strip':return 'Strip boomers like Route 23 generate the worst traffic congestion of the three boomer types — '+p.short+' will spend serious time in that traffic.';
+  case'cid-smart':return 'Walkable smart-growth nest INSIDE a CID governance shell. Lower carbon footprint, higher HOA control over your daily life.';
+  case'innerSuburb':return 'The inner suburb is the historical compromise — neither sprawl nor gated. Increasingly rare; protect it where you can.';
+}return'';}
+function a1Tradeoff(h,p){
+  if(h.chapterConcept==='exurb'&&(a1Profile===0||a1Profile===3))return'BAD FIT: '+p.short+' doesn\'t drive (or can\'t afford two cars). The exurb traps her.';
+  if(h.chapterConcept==='exurb')return'Quiet and spacious — but the family will average two extra hours/day in cars. The chapter\'s 54 hours/year congestion figure understates it.';
+  if(h.chapterConcept==='gated-prestige'&&(a1Profile===0||a1Profile===3))return'OUT OF BUDGET. The chapter notes gated prestige communities serve the top 20% of incomes.';
+  if(h.chapterConcept==='outer-boomer'&&a1Profile===1)return'Good schools, big house — but Raj\'s PATH commute becomes a daily slog. Maya gets the kids in the morning, every morning.';
+  if(h.chapterConcept==='sprawl-reverse'&&a1Profile===1)return'GREAT for transit; tight for two kids in 1 bedroom. Patels would need to look at a 2-3BR in same building.';
+  if(h.chapterConcept==='cid-smart'&&a1Profile===2)return'Walkable, low-maintenance — but the HOA can dictate window decor, paint color. Read those bylaws carefully.';
+  if(h.chapterConcept==='gated-lifestyle'&&a1Profile===2)return'Strong fit on lifestyle and maintenance. Trade-off: less neighborhood diversity, more rules, distance from grandkids.';
+  if(h.chapterConcept==='innerSuburb'&&a1Profile===3)return'Strong transit access. The 18-min train into Newark keeps her son\'s school continuity. Sleep wins.';
+  return'Every choice trades freedom against constraint. Notice what '+p.short+' gives up to get what she values.';
+}
+function a1TenYearStory(p,h){const arcs={
+  'sprawl-reverse':'Year 1: thrilled. Year 5: rent has risen 28% as Newark gentrifies — chapter calls this the post-industrial rebirth (§4.6, p. 72-style). Year 10: '+p.short+' has saved on transportation, paid down some debt, and is part of the political base demanding more affordable units.',
+  'gated-prestige':'Year 1: feels like a movie. Year 5: knows two neighbors by sight, none by name. Year 10: '+p.short+' has built equity and a quiet life; she is also a textbook case of the chapter\'s warning that gated living "accentuates patterns of segregation" (p. 117).',
+  'outer-boomer':'Year 1: kids love the big yard. Year 5: $14,000 in car repairs across two vehicles. Year 10: '+p.short+' has the house she wanted, the schools she chose, AND a measurable amount of her life lived inside cars. The textbook\'s "induced demand" (p. 91) means highway widening hasn\'t helped.',
+  'exurb':'Year 1: peace. Year 5: barely knows neighbors; weekend errands are an event. Year 10: '+p.short+' is part of the 41,200 acres/year of wetlands lost to development. Beautiful trees outside her window; runoff flooded her basement in 2032.',
+  'gated-lifestyle':'Year 1: golf and BBQs. Year 5: '+p.short+' is on the HOA board, fighting over Christmas decorations. Year 10: she has saved hours of maintenance — and a real reduction in civic engagement.',
+  'outer-strip':'Year 1: Willowbrook is convenient. Year 5: Route 23 has been widened twice — and is still gridlocked (induced demand). Year 10: '+p.short+' commutes 75 minutes each way.',
+  'cid-smart':'Year 1: walks everywhere. Year 5: HOA fined her $400 for a window air conditioner. Year 10: '+p.short+' loves the lifestyle, resents the board. Hoboken now has more linguistic diversity than ever — and rent has risen 60%.',
+  'innerSuburb':'Year 1: stable. Year 5: NJTransit added a new express train. Year 10: '+p.short+' has roots, savings, and a neighborhood her kids walk through. The inner suburb survived because residents fought for it at zoning hearings.'
+}; return arcs[h.chapterConcept]||'A decade of life happens.';}
+
+// ============= ADVENTURE 2 =============
+const A2_DECISIONS = [
+  {title:'Year 1 — The South Ward subdivision', section:'§4.1 Sprawl / §4.1.2 Why we have sprawl', scen:'A developer wants to build 800 single-family homes on an old industrial site in the South Ward. Tax revenue could top $4M/year. The site has no transit and would need three new through-roads.', options:[
+    {tag:'Approve as proposed', text:'800 sprawl-style homes, three new roads.', deltas:{app:+4,spr:+15,dwn:-3,eq:-4}, fb:'Tax revenue rises short-term. But chapter §4.1.2 (p. 87) warns this is the snowball: roads → cars → demand for more roads.'},
+    {tag:'Approve with transit requirement', text:'Homes approved only if developer funds a bus rapid transit line.', deltas:{app:+2,spr:+5,dwn:+4,eq:+2}, fb:'Smart-growth move (§4.2.4). Developer fights it but agrees. Future residents have a real transit alternative.'},
+    {tag:'Reject; rezone for mixed-use', text:'Block the subdivision, rezone for housing+retail+small-business mid-rise.', deltas:{app:-3,spr:-10,dwn:+10,eq:+5}, fb:'Pure smart growth (§4.2). Developer pulls out — short-term loss. Two years later a smaller builder takes the site and it becomes a walkable hub.'}]},
+  {title:'Year 2 — Light rail vs. highway widening', section:'§4.2.4 Transit-oriented approaches', scen:'Federal infrastructure money is available. You can apply for it to widen I-280 (3 lanes → 5) OR extend the Newark Light Rail south through the South Ward to the airport.', options:[
+    {tag:'Widen I-280', text:'More lanes for trucks and commuters.', deltas:{app:+3,spr:+10,dwn:-5,eq:-3}, fb:'Chapter §4.1.3 (p. 91): "increasing road capacity only leads to more traffic and more sprawl." Five years later, I-280 is as jammed as it was — induced demand.'},
+    {tag:'Extend the Newark Light Rail', text:'Extend south through the South Ward to EWR.', deltas:{app:+5,spr:-8,dwn:+10,eq:+8}, fb:'Textbook Vancouver SkyTrain move (§4.2.4, p. 101). Riders fill it. Property values along the line rise. Watch for displacement.'},
+    {tag:'Split: HOV + BRT', text:'Carpool lane on I-280 AND a bus rapid transit line.', deltas:{app:+4,spr:0,dwn:+4,eq:+3}, fb:'Hybrid solution. Doesn\'t lead, doesn\'t fail. Builders complain you didn\'t pick a side.'}]},
+  {title:'Year 3 — Bergen Street gated community proposal', section:'§4.5 Gated communities', scen:'A developer pitches a 200-unit walled luxury community on Bergen Street, just north of Lincoln Park. Promises $2.5M/year in property taxes. Civil-rights groups warn about segregation. Llewellyn Park (1853) is right next door in West Orange — so there is precedent.', options:[
+    {tag:'Approve as a CID', text:'Walls, gates, private streets, HOA.', deltas:{app:0,spr:+6,dwn:-3,eq:-12}, fb:'Tax revenue arrives. Chapter §4.5 (p. 117) warns that gated living "accentuates patterns of segregation" and reduces shared civic life.'},
+    {tag:'Approve, but require 25% affordable', text:'Same complex, no walls, 25% affordable, mixed-income.', deltas:{app:+5,spr:0,dwn:+5,eq:+8}, fb:'Inclusionary zoning — a real tool many NJ towns now use. Developer grumbles. Residents move in across income lines.'},
+    {tag:'Reject the project', text:'Zoning denies the walled-community concept.', deltas:{app:-2,spr:-5,dwn:+2,eq:+5}, fb:'You held the line. Tax revenue stays flat. Long-term: city avoids the segregation pattern the chapter warns about.'}]},
+  {title:'Year 4 — Macy\'s leaves Broad Street', section:'§4.1.3 Harm to cities + §4.4.4 Outer city variations', scen:'The historic Broad Street Macy\'s closes after 85 years. Wayne and Paramus malls expand to fill the void. You have one term to do something with a 250,000-sq-ft empty downtown anchor.', options:[
+    {tag:'Subsidize a national chain to move in', text:'Tax incentives to attract another department store.', deltas:{app:+1,spr:+2,dwn:-2,eq:0}, fb:'Three years later, the new tenant has also left. Sprawl pulls anchors outward; subsidies rarely beat that gravity.'},
+    {tag:'Convert to mixed-use', text:'Adaptive reuse: housing above retail above public space.', deltas:{app:+4,spr:-5,dwn:+15,eq:+8}, fb:'Greensboro-style (§4.1.3, p. 93) and Veridian-Schaumburg-style (§4.4.4) revival. Foot traffic rebounds.'},
+    {tag:'Sell to private developer', text:'Maximum private flexibility, minimum public input.', deltas:{app:0,spr:+3,dwn:+3,eq:-3}, fb:'A luxury condo with ground-floor parking goes up. Tax revenue arrives. The street level is dead.'}]},
+  {title:'Year 5 — The downtown CID question', section:'§4.6 Common-Interest Developments', scen:'Three new condo towers downtown want to form CIDs with private streets, private security, and HOA governance. They will pay full property taxes but expect the city to provide fewer services.', options:[
+    {tag:'Approve full CID status', text:'Private streets, private security, HOA governance.', deltas:{app:+2,spr:+4,dwn:+2,eq:-8}, fb:'You added tax base. You also privatized civic functions, exactly as §4.6 describes.'},
+    {tag:'Public streets, CID for amenities only', text:'Streets stay public; the HOA only governs lobbies, pools, gyms.', deltas:{app:+4,spr:0,dwn:+5,eq:+4}, fb:'Hybrid model. CID handles building-internal stuff; city retains the public realm. Cleanest compromise.'},
+    {tag:'Reject CID; require municipal governance', text:'No private streets; full city services and oversight everywhere.', deltas:{app:-1,spr:-2,dwn:+3,eq:+6}, fb:'Strong stance against privatization. Developer threatens to walk; eventually builds anyway because Newark land prices have risen.'}]}
+];
+const a2State={app:52,spr:35,dwn:55,eq:60,idx:0,picks:[]};
+function a2Restart(){a2State.app=52;a2State.spr=35;a2State.dwn=55;a2State.eq=60;a2State.idx=0;a2State.picks=[];a2RefreshMeters();a2Render();document.getElementById('a2-end').classList.remove('show');}
+function a2RefreshMeters(){function paint(id,v,inv){const el=document.getElementById(id);el.querySelector('.mv').textContent=Math.round(v);el.querySelector('.mfill').style.width=Math.max(0,Math.min(100,v))+'%';el.classList.remove('bad','mid');if(inv){if(v>=70)el.classList.add('bad');else if(v>=45)el.classList.add('mid');}else{if(v<=30)el.classList.add('bad');else if(v<=55)el.classList.add('mid');}}paint('m-app',a2State.app,false);paint('m-spr',a2State.spr,true);paint('m-dwn',a2State.dwn,false);paint('m-eq',a2State.eq,false);}
+function a2Render(){const wrap=document.getElementById('a2-decisions');wrap.innerHTML='';A2_DECISIONS.forEach((d,di)=>{const block=document.createElement('div');block.className='a2-decision';const picked=a2State.picks[di];let optsHtml='<div class="a2-opts">';d.options.forEach((o,oi)=>{const cls=(picked!==undefined&&picked===oi)?'a2-opt picked':'a2-opt';const disabled=(picked!==undefined)?'disabled':'';optsHtml+=`<button class="${cls}" ${disabled} onclick="a2Pick(${di},${oi})"><span class="otag">${o.tag}</span>${o.text}</button>`;});optsHtml+='</div>';const fbHtml=(picked!==undefined)?`<div class="a2-fb show"><strong>Outcome:</strong> ${d.options[picked].fb}</div>`:`<div class="a2-fb"></div>`;block.innerHTML=`<span class="num">${di+1}</span><h4>${d.title}</h4><div class="sub">${d.section}</div><div class="scen">${d.scen}</div>${optsHtml}${fbHtml}`;wrap.appendChild(block);});}
+function a2Pick(di,oi){if(a2State.picks[di]!==undefined)return;const d=A2_DECISIONS[di].options[oi];a2State.picks[di]=oi;a2State.app+=(d.deltas.app||0);a2State.spr+=(d.deltas.spr||0);a2State.dwn+=(d.deltas.dwn||0);a2State.eq+=(d.deltas.eq||0);a2State.app=Math.max(0,Math.min(100,a2State.app));a2State.spr=Math.max(0,Math.min(100,a2State.spr));a2State.dwn=Math.max(0,Math.min(100,a2State.dwn));a2State.eq=Math.max(0,Math.min(100,a2State.eq));a2RefreshMeters();a2Render();if(a2State.picks.filter(x=>x!==undefined).length===A2_DECISIONS.length)a2End();}
+function a2End(){const e=document.getElementById('a2-end');let verdict,badge,body;if(a2State.app>=70&&a2State.dwn>=70&&a2State.eq>=70&&a2State.spr<=40){verdict='Visionary Mayor';badge='b-vis';body='Two-term lock. Op-eds in the New York Times. Newark cited alongside Portland and Vancouver as a national model.';}else if(a2State.app>=60&&a2State.dwn>=55){verdict='Beloved Mayor';badge='b-beloved';body='You won re-election comfortably. Downtown is recovering. The South Ward feels heard.';}else if(a2State.app>=45){verdict='Embattled but Surviving';badge='b-emb';body='Mixed record. You won some, lost some. The press calls you "the moderate mayor."';}else{verdict='Single-Term Mayor';badge='b-single';body='You lost the next election. Sprawl rose, downtown faded, and approval cratered.';}e.classList.add('show');e.innerHTML=`<h3>End of your term</h3><span class="badge ${badge}">${verdict}</span><p style="font-size:13px;line-height:1.6;margin:8px 0;">${body}</p><p style="font-size:11px;color:var(--ink2);font-style:italic;">Final · Approval ${Math.round(a2State.app)} · Sprawl ${Math.round(a2State.spr)} · Downtown ${Math.round(a2State.dwn)} · Equity ${Math.round(a2State.eq)}</p>`;}
+
+// ============= ADVENTURE 3 =============
+const A3_TYPES=[
+  {key:'empty',emo:'🌳',name:'Vacant',short:'Vacant',score:{walk:0,spr:0,div:0,tax:0,inc:0}},
+  {key:'sfh',emo:'🏠',name:'Single-family',short:'SF home',score:{walk:1,spr:6,div:1,tax:3,inc:2}},
+  {key:'town',emo:'🏘️',name:'Townhouse row',short:'Townhouse',score:{walk:4,spr:2,div:1,tax:5,inc:4}},
+  {key:'apt',emo:'🏬',name:'Mid-rise apt',short:'Mid-rise',score:{walk:7,spr:-3,div:1,tax:9,inc:7}},
+  {key:'gated',emo:'🏛️',name:'Gated CID',short:'Gated',score:{walk:0,spr:5,div:1,tax:6,inc:-5}},
+  {key:'mall',emo:'🛒',name:'Shopping mall',short:'Mall',score:{walk:2,spr:7,div:1,tax:7,inc:1}},
+  {key:'park',emo:'🌷',name:'Park',short:'Park',score:{walk:5,spr:-2,div:1,tax:0,inc:4}},
+  {key:'transit',emo:'🚆',name:'Transit station',short:'Transit',score:{walk:9,spr:-4,div:1,tax:4,inc:6}},
+  {key:'mixed',emo:'🏪',name:'Mixed-use',short:'Mixed-use',score:{walk:8,spr:-3,div:1,tax:8,inc:8}}
+];
+let a3Selected='sfh'; let a3Grid=[];
+function a3Init(){a3Selected='sfh';a3Grid=new Array(16).fill('empty');const r1=document.getElementById('a3-tools-row1');const r2=document.getElementById('a3-tools-row2');r1.innerHTML='';r2.innerHTML='';A3_TYPES.forEach((t,ti)=>{const b=document.createElement('button');b.className='a3-tool'+(t.key===a3Selected?' active':'');b.id='tool-'+t.key;b.onclick=()=>a3SelectTool(t.key);b.innerHTML=`<span class="emo">${t.emo}</span>${t.short}`;if(ti<5)r1.appendChild(b);else r2.appendChild(b);});const g=document.getElementById('a3-grid');g.innerHTML='';for(let i=0;i<16;i++){const c=document.createElement('button');c.className='a3-cell';c.id='cell-'+i;c.onclick=()=>a3Place(i);c.innerHTML='<span class="emo">🌳</span><span class="label">Vacant</span>';g.appendChild(c);}a3UpdateScores();}
+function a3SelectTool(key){a3Selected=key;document.querySelectorAll('.a3-tool').forEach(el=>el.classList.remove('active'));document.getElementById('tool-'+key).classList.add('active');}
+function a3Place(i){a3Grid[i]=a3Selected;const t=A3_TYPES.find(x=>x.key===a3Selected);document.getElementById('cell-'+i).innerHTML=`<span class="emo">${t.emo}</span><span class="label">${t.short}</span>`;a3UpdateScores();}
+function a3Clear(){a3Grid=new Array(16).fill('empty');for(let i=0;i<16;i++){document.getElementById('cell-'+i).innerHTML='<span class="emo">🌳</span><span class="label">Vacant</span>';}a3UpdateScores();}
+function a3Random(){const pool=['sfh','town','apt','gated','mall','park','transit','mixed'];for(let i=0;i<16;i++){a3Grid[i]=pool[Math.floor(Math.random()*pool.length)];const t=A3_TYPES.find(x=>x.key===a3Grid[i]);document.getElementById('cell-'+i).innerHTML=`<span class="emo">${t.emo}</span><span class="label">${t.short}</span>`;}a3UpdateScores();}
+function a3Ideal(){const ideal=['park','mixed','mixed','park','mixed','transit','mixed','apt','apt','mixed','mixed','town','park','apt','town','park'];a3Grid=ideal.slice();for(let i=0;i<16;i++){const t=A3_TYPES.find(x=>x.key===a3Grid[i]);document.getElementById('cell-'+i).innerHTML=`<span class="emo">${t.emo}</span><span class="label">${t.short}</span>`;}a3UpdateScores();}
+function a3UpdateScores(){let walk=0,spr=0,tax=0,inc=0;const kinds={};a3Grid.forEach(k=>{const t=A3_TYPES.find(x=>x.key===k);walk+=t.score.walk;spr+=t.score.spr;tax+=t.score.tax;inc+=t.score.inc;if(k!=='empty')kinds[k]=(kinds[k]||0)+1;});const distinct=Object.keys(kinds).length;const diversity=Math.round((distinct/8)*100);const walkN=Math.max(0,Math.min(100,Math.round((walk/110)*100)));const sprN=Math.max(0,Math.min(100,Math.round(((spr+20)/110)*100)));const taxN=Math.max(0,Math.min(100,Math.round((tax/110)*100)));const incN=Math.max(0,Math.min(100,Math.round(((inc+20)/110)*100)));function paint(id,v,inv){const el=document.getElementById(id);el.querySelector('.n').textContent=v;el.querySelector('.fill').style.width=v+'%';el.classList.remove('bad','mid');if(inv){if(v>=70)el.classList.add('bad');else if(v>=45)el.classList.add('mid');}else{if(v<=30)el.classList.add('bad');else if(v<=55)el.classList.add('mid');}}paint('s-walk',walkN,false);paint('s-spr',sprN,true);paint('s-div',diversity,false);paint('s-tax',taxN,false);paint('s-inc',incN,false);let verdict='';const placed=a3Grid.filter(k=>k!=='empty').length;if(placed===0){verdict='Place buildings on the grid — your scores will appear here.';}else if(walkN>=70&&sprN<=40&&diversity>=50&&incN>=60){verdict='⭐ <strong>Portland-grade smart growth.</strong> Walkable, transit-connected, diverse uses, room for different incomes. The textbook ideal (§4.2).';}else if(sprN>=65&&walkN<=35){verdict='⚠️ <strong>Atlanta / Tysons trajectory.</strong> High sprawl, low walkability. Single-family + gated + mall on a small block is the chapter\'s textbook sprawl pattern (§4.1).';}else if(diversity<=25){verdict='Monoculture block. The chapter (§4.4.3) calls these "sterile environments ... no personality or soul." Mix it up.';}else if(incN<=30){verdict='Exclusionary block — high tax base, low inclusion. The chapter (§4.5, p. 117) warns this "accentuates patterns of segregation."';}else{verdict='In progress. Aim for: high walkability, low sprawl, diverse uses, room for different incomes. Try the ★ Textbook Ideal button to see one good answer.';}document.getElementById('a3-verdict').innerHTML=verdict;}
+</script>
+</body>
+</html>
